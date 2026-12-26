@@ -110,8 +110,12 @@ Windows 10/11 无需安装 Visual Studio，在项目根目录运行 PowerShell �
 
 </details>
 
-## 微信打赏
+## 🥤 支持作者
 
-如果 1m截图 帮到了你，欢迎用微信扫码请我喝杯咖啡。感谢你的支持！
+如果1m截图帮到了你，欢迎给项目点个 ⭐ Star，或者请我喝个可乐！
 
-<img src="docs/wechat-tip.png" alt="微信打赏码" width="280" />
+<p align="center">
+  <img src="docs/wechat-tip.png" alt="微信打赏码" width="260" />
+</p>
+
+1m截图免费使用，打赏完全自愿。谢谢你的支持！
