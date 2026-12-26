@@ -109,3 +109,9 @@ Windows 10/11 无需安装 Visual Studio，在项目根目录运行 PowerShell �
 支持命令行参数：`--tray`（静默启动到托盘）、`--once`（单次截图后退出）。
 
 </details>
+
+## 微信打赏
+
+如果 1m截图 帮到了你，欢迎用微信扫码请我喝杯咖啡。感谢你的支持！
+
+<img src="docs/wechat-tip.png" alt="微信打赏码" width="280" />
