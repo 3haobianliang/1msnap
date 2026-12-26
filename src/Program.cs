@@ -10,8 +10,27 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("1m截图")]
 [assembly: AssemblyDescription("轻量截图、标注与手动长截屏")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyFileVersion("2.0.1.0")]
+
+static class ProjectLinks
+{
+    internal const string Home = "https://github.com/3haobianliang/1msnap";
+    internal const string Latest = Home + "/releases/latest";
+    internal const string Issues = Home + "/issues";
+
+    internal static void Open(string url)
+    {
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception)
+        {
+            MessageBox.Show("无法打开默认浏览器，请手动访问：\n" + url, "1m截图");
+        }
+    }
+}
 
 static class Program
 {
@@ -128,6 +147,7 @@ sealed class TrayApp : ApplicationContext
 
         menu.Items.Add(snapItem);
         menu.Items.Add(settingsItem);
+        menu.Items.Add("软件主页", null, delegate { ProjectLinks.Open(ProjectLinks.Home); });
 
         tray = new NotifyIcon
         {
@@ -499,7 +519,7 @@ sealed class SettingsDialog : Form
         StartPosition = FormStartPosition.CenterScreen;
         TopMost = true;
         Font = uiFont;
-        ClientSize = new Size(U(470), U(276));
+        ClientSize = new Size(U(470), U(320));
         Icon appIcon = Win32.GetAppIcon();
         if (appIcon != null) Icon = appIcon;
 
@@ -648,8 +668,36 @@ sealed class SettingsDialog : Form
         Controls.Add(btnOk);
         Controls.Add(btnCancel);
 
+        Controls.Add(new Label {
+            Bounds = new Rectangle(pad, U(273), innerW, 1),
+            BackColor = SystemColors.ControlLight, AutoSize = false
+        });
+        Controls.Add(new Label {
+            Text = "1m截图 v" + typeof(Program).Assembly.GetName().Version.ToString(3),
+            Bounds = new Rectangle(pad, U(281), innerW - U(252), U(28)),
+            ForeColor = SystemColors.GrayText, TextAlign = ContentAlignment.MiddleLeft
+        });
+        AddProjectLink("软件主页", ProjectLinks.Home, 3);
+        AddProjectLink("下载最新版", ProjectLinks.Latest, 2);
+        AddProjectLink("反馈问题", ProjectLinks.Issues, 1);
+
         AcceptButton = btnOk;
         CancelButton = btnCancel;
+    }
+
+    private readonly ToolTip linkTips = new ToolTip();
+
+    private void AddProjectLink(string title, string url, int slot)
+    {
+        LinkLabel link = new LinkLabel {
+            Text = title, TextAlign = ContentAlignment.MiddleCenter,
+            Bounds = new Rectangle(ClientSize.Width - U(16 + 84 * slot), U(281), U(84), U(28)),
+            LinkBehavior = LinkBehavior.HoverUnderline, LinkColor = Color.FromArgb(0, 96, 160)
+        };
+        linkTips.SetToolTip(link, url == ProjectLinks.Latest
+            ? "查看 GitHub 最新正式版，下载前请核对版本号" : url);
+        link.LinkClicked += delegate { ProjectLinks.Open(url); };
+        Controls.Add(link);
     }
 
     private int U(int v) { return (int)Math.Round(v * scale); }
@@ -677,6 +725,7 @@ sealed class SettingsDialog : Form
 
     protected override void Dispose(bool disposing)
     {
+        if (disposing) linkTips.Dispose();
         if (disposing && uiFont != null) uiFont.Dispose();
         base.Dispose(disposing);
     }
