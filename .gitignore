@@ -1,0 +1,19 @@
+# Build artifacts & compiled binaries
+outputs/
+*.exe
+*.pdb
+*.dll
+
+# Local user config & temporary files
+*.ini
+*.log
+*.tmp
+work/
+
+# IDE & OS metadata
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
