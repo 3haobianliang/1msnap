@@ -109,7 +109,3 @@ Windows 10/11 无需安装 Visual Studio，在项目根目录运行 PowerShell �
 支持命令行参数：`--tray`（静默启动到托盘）、`--once`（单次截图后退出）。
 
 </details>
-
-## License
-
-[MIT](LICENSE)
